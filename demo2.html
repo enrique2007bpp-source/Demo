@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone Pro - Tienda de Informática</title>
+    <style>
+        /* ==================== VARIABLES Y RESET ==================== */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #10b981;
+            --bg-color: #ffffff;
+            --bg-secondary: #f9fafb;
+            --text-color: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #111827;
+            --bg-secondary: #1f2937;
+            --text-color: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border-color: #374151;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        /* ==================== LOADER ==================== */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-secondary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s 0.2s backwards;
+        }
+
+        .btn {
+            background: white;
+            color: var(--primary-color);
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ==================== SEARCH & FILTERS ==================== */
+        .search-filter-section {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.875rem;
+        }
+
+        /* ==================== PRODUCTS GRID ==================== */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-stock {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-stock.low {
+            background: var(--warning);
+        }
+
+        .product-stock.out {
+            background: var(--danger);
+        }
+
+        .product-favorite {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            font-size: 1.25rem;
+        }
+
+        .product-favorite:hover {
+            transform: scale(1.1);
+        }
+
+        .product-favorite.active {
+            background: var(--danger);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: var(--warning);
+            font-size: 0.875rem;
+        }
+
+        .rating-count {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .add-to-cart-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .add-to-cart-btn:disabled {
+            background: var(--text-secondary);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ==================== CART SIDEBAR ==================== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--bg-color);
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            transition: right 0.3s;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: var(--border-color);
+        }
+
+        .quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #059669;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ==================== CHATBOT ==================== */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1500;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: var(--bg-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.open {
+            display: flex;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            font-weight: 700;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.5rem;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--secondary-color);
+        }
+
+        .message-content {
+            background: var(--bg-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.75rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .chatbot-input-area {
+            padding: 1rem;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.875rem;
+        }
+
+        .chatbot-send {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .chatbot-send:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ==================== TOAST NOTIFICATIONS ==================== */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: var(--bg-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            animation: slideInRight 0.3s;
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast-message {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        /* ==================== ADMIN PANEL ==================== */
+        .admin-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            background: var(--bg-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 2500;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .admin-panel.open {
+            display: flex;
+            animation: zoomIn 0.3s;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .admin-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-tab {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .admin-product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .admin-product-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2400;
+            display: none;
+        }
+
+        .overlay.open {
+            display: block;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .chatbot-window {
+                width: calc(100vw - 40px);
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+        }
+
+        /* ==================== UTILITIES ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== LOADER ==================== -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">⚡ TechZone Pro</a>
+            <ul class="nav-links">
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle">🌙</button>
+                <button class="icon-btn" id="favoritesBtn">❤️</button>
+                <button class="icon-btn" id="cartBtn">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+        <h1>Bienvenido a TechZone Pro</h1>
+        <p>Los mejores productos de informática al mejor precio</p>
+        <a href="#productos" class="btn">Explorar Productos</a>
+    </section>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container" id="productos">
+        <!-- Search & Filters -->
+        <div class="search-filter-section">
+            <input type="text" class="search-bar" id="searchBar" placeholder="🔍 Buscar productos...">
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Categoría</label>
+                    <select id="categoryFilter">
+                        <option value="">Todas</option>
+                        <option value="portatil">Portátiles</option>
+                        <option value="grafica">Tarjetas Gráficas</option>
+                        <option value="procesador">Procesadores</option>
+                        <option value="almacenamiento">Almacenamiento</option>
+                        <option value="monitor">Monitores</option>
+                        <option value="periferico">Periféricos</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Precio Min</label>
+                    <input type="number" id="minPrice" placeholder="0€">
+                </div>
+                <div class="filter-group">
+                    <label>Precio Max</label>
+                    <input type="number" id="maxPrice" placeholder="5000€">
+                </div>
+                <div class="filter-group">
+                    <label>Ordenar por</label>
+                    <select id="sortBy">
+                        <option value="">Destacados</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="name">Nombre A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Header -->
+        <div class="products-header">
+            <h2>Nuestros Productos</h2>
+            <p id="productCount">Mostrando 0 productos</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- ==================== CART SIDEBAR ==================== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Mi Carrito</h2>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0€</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Realizar Compra</button>
+        </div>
+    </div>
+
+    <!-- ==================== CHATBOT ==================== -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" id="chatbotToggle">💬</button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <div class="chatbot-title">Asistente TechZone</div>
+                <button class="chatbot-close" id="chatbotClose">✕</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages"></div>
+            <div class="chatbot-input-area">
+                <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Escribe tu pregunta...">
+                <button class="chatbot-send" id="chatbotSend">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== ADMIN PANEL ==================== -->
+    <div class="overlay" id="adminOverlay"></div>
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>Panel de Administración</h2>
+            <button class="close-cart" id="closeAdmin">✕</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="stats">Estadísticas</button>
+                <button class="admin-tab" data-tab="add">Añadir Producto</button>
+                <button class="admin-tab" data-tab="manage">Gestionar Productos</button>
+            </div>
+
+            <div class="admin-tab-content active" id="statsTab">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalProducts">0</div>
+                        <div class="stat-label">Total Productos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalValue">0€</div>
+                        <div class="stat-label">Valor Inventario</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalStock">0</div>
+                        <div class="stat-label">Unidades en Stock</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgPrice">0€</div>
+                        <div class="stat-label">Precio Medio</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-tab-content" id="addTab">
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label>Nombre del Producto</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="productCategory" required>
+                            <option value="portatil">Portátil</option>
+                            <option value="grafica">Tarjeta Gráfica</option>
+                            <option value="procesador">Procesador</option>
+                            <option value="almacenamiento">Almacenamiento</option>
+                            <option value="monitor">Monitor</option>
+                            <option value="periferico">Periférico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (€)</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" id="productStock" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="productDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Emoji/Icono</label>
+                        <input type="text" id="productIcon" maxlength="2" placeholder="💻">
+                    </div>
+                    <button type="submit" class="btn btn-success">Añadir Producto</button>
+                </form>
+            </div>
+
+            <div class="admin-tab-content" id="manageTab">
+                <div class="admin-product-list" id="adminProductList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== GLOBAL STATE ==================== 
+        let products = [
+            {
+                id: 1,
+                name: 'MacBook Pro M3',
+                category: 'portatil',
+                price: 2299,
+                stock: 15,
+                description: 'Potente portátil con chip M3, 16GB RAM, 512GB SSD',
+                icon: '💻',
+                rating: 4.8,
+                reviews: 234
+            },
+            {
+                id: 2,
+                name: 'NVIDIA RTX 4090',
+                category: 'grafica',
+                price: 1899,
+                stock: 8,
+                description: 'Tarjeta gráfica tope de gama para gaming y rendering',
+                icon: '🎮',
+                rating: 4.9,
+                reviews: 456
+            },
+            {
+                id: 3,
+                name: 'AMD Ryzen 9 7950X',
+                category: 'procesador',
+                price: 699,
+                stock: 20,
+                description: 'Procesador de 16 núcleos y 32 hilos, ideal para multitarea',
+                icon: '⚡',
+                rating: 4.7,
+                reviews: 189
+            },
+            {
+                id: 4,
+                name: 'Samsung 990 PRO 2TB',
+                category: 'almacenamiento',
+                price: 199,
+                stock: 50,
+                description: 'SSD NVMe ultrarrápido, 7450 MB/s lectura',
+                icon: '💾',
+                rating: 4.6,
+                reviews: 567
+            },
+            {
+                id: 5,
+                name: 'LG UltraGear 27"',
+                category: 'monitor',
+                price: 449,
+                stock: 12,
+                description: 'Monitor gaming 4K 144Hz, HDR10, 1ms',
+                icon: '🖥️',
+                rating: 4.5,
+                reviews: 321
+            },
+            {
+                id: 6,
+                name: 'Logitech MX Master 3S',
+                category: 'periferico',
+                price: 109,
+                stock: 30,
+                description: 'Ratón inalámbrico ergonómico, 8000 DPI',
+                icon: '🖱️',
+                rating: 4.7,
+                reviews: 892
+            },
+            {
+                id: 7,
+                name: 'Dell XPS 15',
+                category: 'portatil',
+                price: 1799,
+                stock: 10,
+                description: 'Portátil profesional, Intel i7, 32GB RAM, RTX 4060',
+                icon: '💻',
+                rating: 4.6,
+                reviews: 178
+            },
+            {
+                id: 8,
+                name: 'AMD Radeon RX 7900 XTX',
+                category: 'grafica',
+                price: 999,
+                stock: 15,
+                description: 'GPU de alto rendimiento, 24GB GDDR6',
+                icon: '🎮',
+                rating: 4.5,
+                reviews: 234
+            },
+            {
+                id: 9,
+                name: 'Intel Core i9-14900K',
+                category: 'procesador',
+                price: 589,
+                stock: 18,
+                description: '24 núcleos, frecuencia hasta 6.0GHz',
+                icon: '⚡',
+                rating: 4.8,
+                reviews: 156
+            },
+            {
+                id: 10,
+                name: 'WD Black SN850X 1TB',
+                category: 'almacenamiento',
+                price: 129,
+                stock: 40,
+                description: 'SSD gaming, 7300 MB/s, disipador incluido',
+                icon: '💾',
+                rating: 4.6,
+                reviews: 423
+            },
+            {
+                id: 11,
+                name: 'ASUS ROG Swift 32"',
+                category: 'monitor',
+                price: 899,
+                stock: 6,
+                description: 'Monitor 4K 240Hz, Mini LED, G-SYNC',
+                icon: '🖥️',
+                rating: 4.9,
+                reviews: 145
+            },
+            {
+                id: 12,
+                name: 'Keychron Q1 Pro',
+                category: 'periferico',
+                price: 199,
+                stock: 25,
+                description: 'Teclado mecánico inalámbrico, switches hot-swap',
+                icon: '⌨️',
+                rating: 4.7,
+                reviews: 567
+            }
+        ];
+
+        let cart = [];
+        let favorites = new Set();
+        let isDarkMode = false;
+
+        // ==================== INITIALIZATION ==================== 
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            renderProducts();
+            updateCartUI();
+            initEventListeners();
+            initChatbot();
+            initAdminPanel();
+            
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        function loadFromLocalStorage() {
+            const savedCart = localStorage.getItem('techzone_cart');
+            const savedFavorites = localStorage.getItem('techzone_favorites');
+            const savedProducts = localStorage.getItem('techzone_products');
+            const savedTheme = localStorage.getItem('techzone_theme');
+
+            if (savedCart) cart = JSON.parse(savedCart);
+            if (savedFavorites) favorites = new Set(JSON.parse(savedFavorites));
+            if (savedProducts) products = JSON.parse(savedProducts);
+            if (savedTheme === 'dark') toggleTheme();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('techzone_cart', JSON.stringify(cart));
+            localStorage.setItem('techzone_favorites', JSON.stringify([...favorites]));
+            localStorage.setItem('techzone_products', JSON.stringify(products));
+        }
+
+        // ==================== EVENT LISTENERS ==================== 
+        function initEventListeners() {
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+            // Cart
+            document.getElementById('cartBtn').addEventListener('click', toggleCart);
+            document.getElementById('closeCart').addEventListener('click', toggleCart);
+            document.getElementById('checkoutBtn').addEventListener('click', checkout);
+
+            // Search & Filters
+            document.getElementById('searchBar').addEventListener('input', filterProducts);
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('minPrice').addEventListener('input', filterProducts);
+            document.getElementById('maxPrice').addEventListener('input', filterProducts);
+            document.getElementById('sortBy').addEventListener('change', filterProducts);
+
+            // Admin Panel
+            document.getElementById('closeAdmin').addEventListener('click', closeAdminPanel);
+            document.getElementById('adminOverlay').addEventListener('click', closeAdminPanel);
+
+            // Admin Panel Key Combination (Ctrl + Shift + A)
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                    e.preventDefault();
+                    openAdminPanel();
+                }
+            });
+
+            // Favorites
+            document.getElementById('favoritesBtn').addEventListener('click', showFavorites);
+        }
+
+        // ==================== THEME ==================== 
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+            document.getElementById('themeToggle').textContent = isDarkMode ? '☀️' : '🌙';
+            localStorage.setItem('techzone_theme', isDarkMode ? 'dark' : 'light');
+        }
+
+        // ==================== PRODUCTS ==================== 
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            productsToRender.forEach(product => {
+                const card = createProductCard(product);
+                grid.appendChild(card);
+            });
+
+            document.getElementById('productCount').textContent = `Mostrando ${productsToRender.length} productos`;
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            const isFavorite = favorites.has(product.id);
+            const stockClass = product.stock === 0 ? 'out' : product.stock < 10 ? 'low' : '';
+            const stockText = product.stock === 0 ? 'Agotado' : product.stock < 10 ? `Solo ${product.stock}` : 'En stock';
+
+            card.innerHTML = `
+                <div class="product-image">
+                    ${product.icon}
+                    <span class="product-stock ${stockClass}">${stockText}</span>
+                    <button class="product-favorite ${isFavorite ? 'active' : ''}" data-id="${product.id}">
+                        ${isFavorite ? '❤️' : '🤍'}
+                    </button>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${getCategoryName(product.category)}</div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-rating">
+                        <span class="stars">${'⭐'.repeat(Math.round(product.rating))}</span>
+                        <span class="rating-count">(${product.reviews})</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">${product.price}€</div>
+                        <button class="add-to-cart-btn" data-id="${product.id}" ${product.stock === 0 ? 'disabled' : ''}>
+                            ${product.stock === 0 ? 'Agotado' : 'Añadir'}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Add to cart
+            const addBtn = card.querySelector('.add-to-cart-btn');
+            addBtn.addEventListener('click', () => addToCart(product.id));
+
+            // Favorite toggle
+            const favBtn = card.querySelector('.product-favorite');
+            favBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFavorite(product.id);
+            });
+
+            return card;
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'portatil': 'Portátiles',
+                'grafica': 'Tarjetas Gráficas',
+                'procesador': 'Procesadores',
+                'almacenamiento': 'Almacenamiento',
+                'monitor': 'Monitores',
+                'periferico': 'Periféricos'
+            };
+            return names[category] || category;
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchBar').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let filtered = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                     product.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !category || product.category === category;
+                const matchesPrice = product.price >= minPrice && product.price <= maxPrice;
+                return matchesSearch && matchesCategory && matchesPrice;
+            });
+
+            // Sort
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'name') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderProducts(filtered);
+        }
+
+        // ==================== CART ==================== 
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stock === 0) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                } else {
+                    showToast('No hay más stock disponible', 'warning');
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    icon: product.icon,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            saveToLocalStorage();
+            showToast(`${product.name} añadido al carrito`, 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            saveToLocalStorage();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (!item || !product) return;
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else if (item.quantity > product.stock) {
+                item.quantity = product.stock;
+                showToast('Stock máximo alcanzado', 'warning');
+            }
+
+            updateCartUI();
+            saveToLocalStorage();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Tu carrito está vacío</p>
+                    </div>
+                `;
+                cartBadge.textContent = '0';
+                cartTotal.textContent = '0€';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.icon}</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price}€</div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${item.id})">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartBadge.textContent = totalItems;
+            cartTotal.textContent = `${totalPrice.toFixed(2)}€`;
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('El carrito está vacío', 'warning');
+                return;
+            }
+
+            // Simulate stock reduction
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.id);
+                if (product) {
+                    product.stock = Math.max(0, product.stock - item.quantity);
+                }
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            showToast(`¡Compra realizada! Total: ${total.toFixed(2)}€`, 'success');
+            
+            cart = [];
+            updateCartUI();
+            saveToLocalStorage();
+            renderProducts();
+            toggleCart();
+        }
+
+        // ==================== FAVORITES ==================== 
+        function toggleFavorite(productId) {
+            if (favorites.has(productId)) {
+                favorites.delete(productId);
+            } else {
+                favorites.add(productId);
+            }
+            saveToLocalStorage();
+            renderProducts();
+        }
+
+        function showFavorites() {
+            if (favorites.size === 0) {
+                showToast('No tienes favoritos', 'warning');
+                return;
+            }
+
+            const favoriteProducts = products.filter(p => favorites.has(p.id));
+            renderProducts(favoriteProducts);
+            showToast(`Mostrando ${favoriteProducts.length} favoritos`, 'success');
+        }
+
+        // ==================== TOAST NOTIFICATIONS ==================== 
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '✓',
+                error: '✕',
+                warning: '⚠'
+            };
+
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type]}</span>
+                <span class="toast-message">${message}</span>
+                <button class="toast-close">✕</button>
+            `;
+
+            container.appendChild(toast);
+
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                toast.remove();
+            });
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ==================== CHATBOT ==================== 
+        const chatbotBrain = {
+            memory: {
+                userName: null,
+                conversationHistory: [],
+                lastCategory: null,
+                budget: null
+            },
+
+            intents: {
+                greeting: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'hey', 'saludos'],
+                gaming: ['gaming', 'juegos', 'jugar', 'gamer', 'videojuegos'],
+                programming: ['programar', 'programacion', 'desarrollo', 'desarrollador', 'codigo', 'software'],
+                design: ['diseño', 'diseñar', 'photoshop', 'ilustracion', 'render'],
+                gpu: ['grafica', 'gpu', 'tarjeta grafica', 'nvidia', 'amd', 'rtx', 'radeon'],
+                cpu: ['procesador', 'cpu', 'intel', 'ryzen', 'nucleo'],
+                ram: ['ram', 'memoria'],
+                storage: ['ssd', 'disco', 'almacenamiento', 'nvme'],
+                monitor: ['monitor', 'pantalla', 'display'],
+                laptop: ['portatil', 'laptop', 'notebook'],
+                comparison: ['mejor', 'comparar', 'diferencia', 'vs', 'cual'],
+                recommendation: ['recomienda', 'recomendacion', 'sugerir', 'aconsejar', 'que compro'],
+                price: ['precio', 'costo', 'barato', 'economico', 'presupuesto'],
+                thanks: ['gracias', 'agradezco', 'perfecto', 'genial']
+            },
+
+            responses: {
+                greeting: [
+                    '¡Hola! Soy tu asistente experto en informática de TechZone Pro. ¿En qué puedo ayudarte hoy?',
+                    '¡Bienvenido! ¿Buscas algún componente en particular o necesitas asesoramiento?'
+                ],
+                gaming: {
+                    gpu: 'Para gaming recomiendo la NVIDIA RTX 4090 si buscas el máximo rendimiento en 4K, o la AMD Radeon RX 7900 XTX como alternativa más económica. Para 1440p, una RTX 4070 sería ideal.',
+                    cpu: 'Para gaming, el Intel Core i9-14900K ofrece el mejor rendimiento, aunque el AMD Ryzen 9 7950X es excelente para gaming y streaming simultáneo.',
+                    ram: 'Para gaming, 16GB de RAM DDR5 son suficientes, aunque 32GB te dan margen para el futuro y multitarea.',
+                    general: 'Para un setup gaming completo necesitas: GPU potente (RTX 4070+), CPU de gaming (i7/Ryzen 7+), 16-32GB RAM, SSD NVMe rápido y monitor 144Hz+.'
+                },
+                programming: {
+                    cpu: 'Para programación recomiendo el AMD Ryzen 9 7950X por sus 16 núcleos, ideal para compilación y virtualización. El i9-14900K también es excelente.',
+                    ram: 'Para desarrollo necesitas mínimo 32GB de RAM, especialmente si usas VMs, Docker o IDEs pesados como Android Studio.',
+                    storage: 'Un SSD NVMe como el Samsung 990 PRO es fundamental para acelerar compilaciones y cargas de proyecto.',
+                    laptop: 'El Dell XPS 15 o MacBook Pro M3 son perfectos para desarrollo, con potencia, batería y pantalla de calidad.'
+                },
+                design: {
+                    gpu: 'Para diseño y rendering, la NVIDIA RTX 4090 es ideal por su VRAM y rendimiento en CUDA. Para presupuestos ajustados, la RTX 4070 funciona bien.',
+                    cpu: 'Procesadores multinúcleo como el AMD Ryzen 9 7950X son perfectos para rendering 3D y edición de vídeo.',
+                    ram: 'Para diseño profesional necesitas mínimo 32GB, y 64GB si trabajas con archivos 4K o modelos 3D complejos.',
+                    monitor: 'Busca monitores con cobertura sRGB/Adobe RGB del 99%+ como el ASUS ProArt. La precisión de color es crucial.'
+                },
+                comparison: {
+                    'nvidia vs amd': 'NVIDIA suele tener mejor ray tracing y DLSS, AMD ofrece más VRAM por precio. Para gaming puro: NVIDIA. Para trabajo y gaming: AMD.',
+                    'intel vs amd': 'Intel lidera en gaming puro (i9-14900K), AMD en multitarea y relación precio/rendimiento. Para productividad: AMD.',
+                    'ssd vs hdd': 'SSD es 10-50x más rápido. Para SO y programas siempre SSD NVMe. HDD solo para almacenamiento masivo barato.'
+                },
+                price: 'Tenemos productos desde 109€ hasta 2299€. ¿Cuál es tu presupuesto aproximado? Así puedo recomendarte las mejores opciones.',
+                thanks: ['¡De nada! ¿Necesitas algo más?', '¡Un placer ayudarte! ¿Alguna otra duda?', '¡Para eso estoy! ¿Algo más en lo que pueda asistirte?'],
+                default: [
+                    'Interesante pregunta. ¿Podrías darme más detalles sobre tu uso específico?',
+                    'Déjame ayudarte mejor. ¿Es para gaming, trabajo o uso general?',
+                    'Puedo asesorarte sobre GPUs, CPUs, RAM, almacenamiento, monitores y portátiles. ¿Qué te interesa?'
+                ]
+            },
+
+            analyzeMessage(message) {
+                const msg = message.toLowerCase();
+                const detectedIntents = [];
+
+                for (const [intent, keywords] of Object.entries(this.intents)) {
+                    if (keywords.some(keyword => msg.includes(keyword))) {
+                        detectedIntents.push(intent);
+                    }
+                }
+
+                return detectedIntents;
+            },
+
+            generateResponse(message) {
+                const intents = this.analyzeMessage(message);
+                this.memory.conversationHistory.push(message);
+
+                // Greeting
+                if (intents.includes('greeting')) {
+                    return this.responses.greeting[Math.floor(Math.random() * this.responses.greeting.length)];
+                }
+
+                // Thanks
+                if (intents.includes('thanks')) {
+                    return this.responses.thanks[Math.floor(Math.random() * this.responses.thanks.length)];
+                }
+
+                // Price inquiry
+                if (intents.includes('price')) {
+                    return this.responses.price;
+                }
+
+                // Gaming recommendations
+                if (intents.includes('gaming')) {
+                    if (intents.includes('gpu')) return this.responses.gaming.gpu;
+                    if (intents.includes('cpu')) return this.responses.gaming.cpu;
+                    if (intents.includes('ram')) return this.responses.gaming.ram;
+                    return this.responses.gaming.general;
+                }
+
+                // Programming recommendations
+                if (intents.includes('programming')) {
+                    if (intents.includes('cpu')) return this.responses.programming.cpu;
+                    if (intents.includes('ram')) return this.responses.programming.ram;
+                    if (intents.includes('storage')) return this.responses.programming.storage;
+                    if (intents.includes('laptop')) return this.responses.programming.laptop;
+                }
+
+                // Design recommendations
+                if (intents.includes('design')) {
+                    if (intents.includes('gpu')) return this.responses.design.gpu;
+                    if (intents.includes('cpu')) return this.responses.design.cpu;
+                    if (intents.includes('ram')) return this.responses.design.ram;
+                    if (intents.includes('monitor')) return this.responses.design.monitor;
+                }
+
+                // Component-specific
+                if (intents.includes('gpu')) {
+                    this.memory.lastCategory = 'gpu';
+                    return 'Tenemos excelentes opciones en tarjetas gráficas. ¿Es para gaming, diseño o criptomonedas? La NVIDIA RTX 4090 y AMD RX 7900 XTX son nuestras top.';
+                }
+
+                if (intents.includes('cpu')) {
+                    this.memory.lastCategory = 'cpu';
+                    return 'En procesadores destacan el Intel i9-14900K para gaming y el AMD Ryzen 9 7950X para multitarea. ¿Cuál es tu uso principal?';
+                }
+
+                if (intents.includes('ram')) {
+                    return '16GB es el mínimo para gaming, 32GB para trabajo profesional y 64GB para edición 4K/3D. ¿Qué uso le darás?';
+                }
+
+                if (intents.includes('storage')) {
+                    return 'Recomiendo SSD NVMe: Samsung 990 PRO para máximo rendimiento o WD Black SN850X para gaming. Mínimo 1TB para sistema + juegos.';
+                }
+
+                if (intents.includes('monitor')) {
+                    return 'Para gaming: 144Hz+ (LG UltraGear). Para diseño: IPS con alta cobertura de color (ASUS ROG Swift). ¿Qué priorizas?';
+                }
+
+                if (intents.includes('laptop')) {
+                    return 'MacBook Pro M3 para desarrollo/diseño, Dell XPS 15 para versatilidad. Ambos tienen excelente pantalla y batería. ¿Prefieres macOS o Windows?';
+                }
+
+                // Comparisons
+                if (intents.includes('comparison')) {
+                    if (message.toLowerCase().includes('nvidia') && message.toLowerCase().includes('amd')) {
+                        return this.responses.comparison['nvidia vs amd'];
+                    }
+                    if (message.toLowerCase().includes('intel') && message.toLowerCase().includes('amd')) {
+                        return this.responses.comparison['intel vs amd'];
+                    }
+                    if (message.toLowerCase().includes('ssd')) {
+                        return this.responses.comparison['ssd vs hdd'];
+                    }
+                }
+
+                // Recommendations
+                if (intents.includes('recommendation')) {
+                    return 'Para darte la mejor recomendación, cuéntame: ¿Qué uso le darás (gaming/trabajo/diseño)? ¿Cuál es tu presupuesto aproximado?';
+                }
+
+                // Default with context
+                if (this.memory.lastCategory) {
+                    return `Sobre ${this.memory.lastCategory}, ¿tienes alguna pregunta específica de rendimiento, compatibilidad o precio?`;
+                }
+
+                return this.responses.default[Math.floor(Math.random() * this.responses.default.length)];
+            }
+        };
+
+        function initChatbot() {
+            const toggle = document.getElementById('chatbotToggle');
+            const window = document.getElementById('chatbotWindow');
+            const close = document.getElementById('chatbotClose');
+            const input = document.getElementById('chatbotInput');
+            const send = document.getElementById('chatbotSend');
+            const messages = document.getElementById('chatbotMessages');
+
+            // Load chat history
+            const savedChat = localStorage.getItem('techzone_chat');
+            if (savedChat) {
+                const history = JSON.parse(savedChat);
+                history.forEach(msg => {
+                    addChatMessage(msg.text, msg.isUser);
+                });
+            } else {
+                addChatMessage('¡Hola! Soy tu asistente experto en informática. ¿En qué puedo ayudarte?', false);
+            }
+
+            toggle.addEventListener('click', () => {
+                window.classList.toggle('open');
+                if (window.classList.contains('open')) {
+                    input.focus();
+                }
+            });
+
+            close.addEventListener('click', () => {
+                window.classList.remove('open');
+            });
+
+            send.addEventListener('click', sendMessage);
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+
+            function sendMessage() {
+                const message = input.value.trim();
+                if (!message) return;
+
+                addChatMessage(message, true);
+                input.value = '';
+
+                showTypingIndicator();
+
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const response = chatbotBrain.generateResponse(message);
+                    addChatMessage(response, false);
+                    saveChatHistory();
+                }, 1000 + Math.random() * 1000);
+            }
+
+            function addChatMessage(text, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">${isUser ? 'U' : '🤖'}</div>
+                    <div class="message-content">${text}</div>
+                `;
+                messages.appendChild(messageDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            function showTypingIndicator() {
+                const indicator = document.createElement('div');
+                indicator.className = 'message bot';
+                indicator.id = 'typingIndicator';
+                indicator.innerHTML = `
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="typing-indicator">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                `;
+                messages.appendChild(indicator);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            function hideTypingIndicator() {
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) indicator.remove();
+            }
+
+            function saveChatHistory() {
+                const allMessages = Array.from(messages.querySelectorAll('.message')).map(msg => ({
+                    text: msg.querySelector('.message-content').textContent,
+                    isUser: msg.classList.contains('user')
+                }));
+                localStorage.setItem('techzone_chat', JSON.stringify(allMessages.slice(-20)));
+            }
+        }
+
+        // ==================== ADMIN PANEL ==================== 
+        function initAdminPanel() {
+            const tabs = document.querySelectorAll('.admin-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.dataset.tab;
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    document.querySelectorAll('.admin-tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${targetTab}Tab`).classList.add('active');
+
+                    if (targetTab === 'stats') updateAdminStats();
+                    if (targetTab === 'manage') renderAdminProductList();
+                });
+            });
+
+            document.getElementById('addProductForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                addNewProduct();
+            });
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('open');
+            document.getElementById('adminOverlay').classList.add('open');
+            updateAdminStats();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('open');
+            document.getElementById('adminOverlay').classList.remove('open');
+        }
+
+        function updateAdminStats() {
+            const totalProducts = products.length;
+            const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+            const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+            const avgPrice = totalValue / totalStock || 0;
+
+            document.getElementById('totalProducts').textContent = totalProducts;
+            document.getElementById('totalValue').textContent = `${totalValue.toFixed(0)}€`;
+            document.getElementById('totalStock').textContent = totalStock;
+            document.getElementById('avgPrice').textContent = `${avgPrice.toFixed(0)}€`;
+        }
+
+        function addNewProduct() {
+            const newProduct = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                description: document.getElementById('productDescription').value,
+                icon: document.getElementById('productIcon').value || '📦',
+                rating: 4.5,
+                reviews: 0
+            };
+
+            products.push(newProduct);
+            saveToLocalStorage();
+            renderProducts();
+            document.getElementById('addProductForm').reset();
+            showToast('Producto añadido correctamente', 'success');
+            updateAdminStats();
+        }
+
+        function renderAdminProductList() {
+            const list = document.getElementById('adminProductList');
+            list.innerHTML = products.map(product => `
+                <div class="admin-product-item">
+                    <div>
+                        <strong>${product.icon} ${product.name}</strong>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                            ${product.price}€ | Stock: ${product.stock}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteProduct(${product.id})">Eliminar</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('¿Estás seguro de eliminar este producto?')) {
+                products = products.filter(p => p.id !== productId);
+                saveToLocalStorage();
+                renderProducts();
+                renderAdminProductList();
+                updateAdminStats();
+                showToast('Producto eliminado', 'success');
+            }
+        }
+
+        // ==================== SMOOTH SCROLL ==================== 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
